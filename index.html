@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeartNote Premium - A Cinematic Memoir</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Alex+Brush&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons Vanilla CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Global Atmosphere & Canvases -->
+    <canvas id="atmosphere-canvas" class="global-canvas"></canvas>
+    <canvas id="fireworks-canvas" class="global-canvas"></canvas>
+
+    <!-- 1. CINEMATIC LOADER -->
+    <div id="loader-screen" class="screen-overlay active">
+      <div class="loader-backdrop-glow"></div>
+      <div class="loader-content">
+        <div class="loader-shimmer-ring"></div>
+        <h1 id="loader-title" class="luxury-title tracking-widest"></h1>
+        <p id="loader-subtitle" class="luxury-subtitle font-mono uppercase tracking-widest"></p>
+        <div class="luxury-progress-bar">
+          <div id="loader-progress" class="progress-fill">
+            <div class="progress-glow"></div>
+          </div>
+        </div>
+        <p id="loader-status" class="loader-status-text font-mono"></p>
+      </div>
+      <div class="loader-particles"></div>
+    </div>
+
+    <!-- 2. MOVIE INTRO -->
+    <div id="intro-screen" class="screen-overlay">
+      <video id="intro-bg-video" autoplay loop muted playsinline class="video-background"></video>
+      <div class="intro-vignette"></div>
+      <div class="intro-content">
+        <span class="intro-pretitle font-mono uppercase tracking-widest">Premium Digital Masterpiece</span>
+        <h2 id="intro-title" class="cinematic-title"></h2>
+        <p id="intro-subtitle" class="cinematic-subtitle"></p>
+        <div class="intro-notice-card glassmorphic">
+          <i data-lucide="volume-2" class="pulse-icon icon-rose"></i>
+          <p id="intro-warning"></p>
+        </div>
+        <button id="enter-experience-btn" class="luxury-btn btn-glow">
+          <span class="btn-text" id="intro-btn-text"></span>
+          <i data-lucide="chevron-right" class="icon-arrow"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER (Rendered after user clicks "Enter") -->
+    <div id="experience-container">
+      
+      <!-- BACKGROUND AMBIENT GRADIENT -->
+      <div class="ambient-glow bg-gradient-glow"></div>
+
+      <!-- 3. HERO SECTION -->
+      <section id="hero-section" class="parallax-section">
+        <div class="hero-image-backdrop" id="hero-backdrop"></div>
+        <div class="hero-vignette"></div>
+        <div class="hero-content">
+          <div class="scroll-reveal fade-down">
+            <span class="hero-tag font-mono uppercase tracking-widest" id="hero-relation-tag"></span>
+          </div>
+          <h1 id="hero-title" class="hero-display-title scroll-reveal fade-up"></h1>
+          <p id="hero-subtitle" class="hero-lead scroll-reveal delay-1"></p>
+          <div class="scroll-reveal delay-2 scroll-indicator-wrap">
+            <div class="mouse-scroll-indicator">
+              <span class="mouse-wheel"></span>
+            </div>
+            <span class="scroll-indicator-text font-mono uppercase tracking-widest">Scroll to Begin</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SPOTIFY-STYLE MUSIC PLAYER -->
+      <section id="music-section" class="scroll-reveal section-padding">
+        <div class="container max-w-md">
+          <div class="music-player-card glassmorphic">
+            <div class="player-top">
+              <span class="player-tag font-mono uppercase tracking-widest">Currently Playing</span>
+              <div class="music-equalizer" id="audio-equalizer" title="Equalizer">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+            </div>
+            
+            <div class="vinyl-container">
+              <div class="vinyl-disc" id="vinyl-disc">
+                <img id="player-cover" src="" alt="Album Art" class="vinyl-art" />
+                <div class="vinyl-center"></div>
+              </div>
+            </div>
+
+            <div class="track-details text-center">
+              <h3 id="player-title" class="track-title"></h3>
+              <p id="player-artist" class="track-artist"></p>
+              <span id="player-album" class="track-album font-mono uppercase tracking-widest"></span>
+            </div>
+
+            <!-- Lyric Highlights Synced -->
+            <div class="lyrics-window glassmorphic-dark" id="lyrics-window">
+              <p id="live-lyrics" class="lyrics-text">♫ Loading love anthem...</p>
+            </div>
+
+            <!-- Audio controls -->
+            <audio id="love-audio" preload="auto"></audio>
+            
+            <div class="playback-controls">
+              <div class="time-slider-container">
+                <span id="current-time" class="time-label font-mono">0:00</span>
+                <input type="range" id="progress-bar" class="playback-slider" min="0" max="100" value="0" />
+                <span id="duration-time" class="time-label font-mono">0:00</span>
+              </div>
+
+              <div class="control-buttons">
+                <button id="prev-btn" class="player-action-btn" title="Rewind">
+                  <i data-lucide="skip-back"></i>
+                </button>
+                <button id="play-pause-btn" class="player-action-btn play-main-btn" title="Play">
+                  <i data-lucide="play" id="play-icon"></i>
+                </button>
+                <button id="next-btn" class="player-action-btn" title="Forward">
+                  <i data-lucide="skip-forward"></i>
+                </button>
+              </div>
+
+              <div class="volume-container">
+                <i data-lucide="volume-1" class="volume-icon"></i>
+                <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="0.8" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ENVELOPE OPENING ANIMATION -->
+      <section id="envelope-section" class="scroll-reveal section-padding">
+        <div class="container max-w-md">
+          <div class="envelope-wrapper">
+            <div class="envelope-label text-center">
+              <h4 id="env-outside-title" class="envelope-main-title"></h4>
+              <p id="env-outside-subtitle" class="envelope-sub-title font-mono uppercase tracking-widest"></p>
+            </div>
+            
+            <!-- Real interactive Envelope -->
+            <div class="envelope" id="interactive-envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-paper glass-paper" id="letter-paper">
+                <!-- 6. TYPEWRITER LETTER -->
+                <div class="letter-content-inner">
+                  <span id="letter-date" class="letter-date font-mono"></span>
+                  <h3 id="letter-greeting" class="letter-salutation"></h3>
+                  <div id="letter-paragraphs-container" class="letter-text-body"></div>
+                  <p id="letter-closing" class="letter-close"></p>
+                  <p id="letter-signature" class="letter-sig"></p>
+                </div>
+              </div>
+              <div class="envelope-left"></div>
+              <div class="envelope-right"></div>
+              <div class="envelope-top" id="envelope-flap"></div>
+              <div class="wax-seal" id="wax-seal">
+                <span id="seal-initials"></span>
+                <div class="seal-ripple"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. MEMORY COUNTER -->
+      <section id="counter-section" class="scroll-reveal section-padding">
+        <div class="container max-w-lg">
+          <div class="counter-card glassmorphic text-center">
+            <div class="counter-icon-wrap">
+              <i data-lucide="hourglass" class="hourglass-icon pulse-icon"></i>
+            </div>
+            <h2 id="counter-title" class="counter-card-title"></h2>
+            <p id="counter-subtitle" class="counter-card-subtitle font-mono uppercase tracking-widest"></p>
+            
+            <!-- Bento-style grid for numbers -->
+            <div class="counter-grid">
+              <div class="counter-item glassmorphic-sub">
+                <span id="count-years" class="counter-number font-mono">00</span>
+                <span id="label-years" class="counter-label uppercase font-mono tracking-widest">Years</span>
+              </div>
+              <div class="counter-item glassmorphic-sub">
+                <span id="count-months" class="counter-number font-mono">00</span>
+                <span id="label-months" class="counter-label uppercase font-mono tracking-widest">Months</span>
+              </div>
+              <div class="counter-item glassmorphic-sub">
+                <span id="count-days" class="counter-number font-mono">00</span>
+                <span id="label-days" class="counter-label uppercase font-mono tracking-widest">Days</span>
+              </div>
+              <div class="counter-item glassmorphic-sub">
+                <span id="count-hours" class="counter-number font-mono">00</span>
+                <span id="label-hours" class="counter-label uppercase font-mono tracking-widest">Hours</span>
+              </div>
+              <div class="counter-item glassmorphic-sub">
+                <span id="count-minutes" class="counter-number font-mono">00</span>
+                <span id="label-minutes" class="counter-label uppercase font-mono tracking-widest">Mins</span>
+              </div>
+              <div class="counter-item glassmorphic-sub">
+                <span id="count-seconds" class="counter-number font-mono">00</span>
+                <span id="label-seconds" class="counter-label uppercase font-mono tracking-widest">Secs</span>
+              </div>
+            </div>
+            
+            <div class="milestone-badge glassmorphic-dark" id="milestone-badge">
+              <i data-lucide="sparkles" class="icon-gold"></i>
+              <span id="counter-milestone"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. TIMELINE -->
+      <section id="timeline-section" class="scroll-reveal section-padding">
+        <div class="container max-w-xl">
+          <div class="section-header text-center">
+            <h2 id="timeline-title" class="section-title"></h2>
+            <p id="timeline-subtitle" class="section-subtitle font-mono uppercase tracking-widest"></p>
+          </div>
+
+          <div class="timeline-container" id="timeline-nodes-container">
+            <!-- Timeline milestones will be injected dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LUXURY PHOTO GALLERY -->
+      <section id="gallery-section" class="scroll-reveal section-padding">
+        <div class="container max-w-xl">
+          <div class="section-header text-center">
+            <h2 id="gallery-title" class="section-title"></h2>
+            <p id="gallery-subtitle" class="section-subtitle font-mono uppercase tracking-widest"></p>
+          </div>
+
+          <div class="gallery-grid" id="gallery-photos-container">
+            <!-- Photos will be injected dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. VIDEO MEMORIES -->
+      <section id="video-section" class="scroll-reveal section-padding">
+        <div class="container max-w-lg">
+          <div class="section-header text-center">
+            <h2 id="video-title" class="section-title"></h2>
+            <p id="video-subtitle" class="section-subtitle font-mono uppercase tracking-widest"></p>
+          </div>
+          <div class="video-card glassmorphic">
+            <div class="video-window">
+              <video id="memories-video" loop muted autoplay playsinline class="cinematic-memory-video"></video>
+              <div class="video-controls-overlay">
+                <button id="video-sound-toggle" class="sound-toggle-btn" title="Toggle Sound">
+                  <i data-lucide="volume-x" id="video-sound-icon"></i>
+                </button>
+              </div>
+            </div>
+            <div class="video-details text-center">
+              <p id="video-quote" class="quote-text"></p>
+              <span id="video-author" class="quote-author font-mono uppercase tracking-widest"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. LOVE REASONS -->
+      <section id="reasons-section" class="scroll-reveal section-padding">
+        <div class="container max-w-xl">
+          <div class="section-header text-center">
+            <h2 id="reasons-title" class="section-title"></h2>
+            <p id="reasons-subtitle" class="section-subtitle font-mono uppercase tracking-widest"></p>
+          </div>
+
+          <div class="reasons-grid" id="reasons-cards-container">
+            <!-- Reasons cards will be injected dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. GIFT BOX ANIMATION -->
+      <section id="gift-section" class="scroll-reveal section-padding">
+        <div class="container max-w-md">
+          <div class="gift-box-card glassmorphic text-center">
+            <span class="gift-tag font-mono uppercase tracking-widest">A Surprise</span>
+            <p id="gift-outside-text" class="gift-caption"></p>
+            
+            <div class="gift-container" id="gift-container-interactive">
+              <div class="gift-box" id="physical-gift-box">
+                <!-- Ribbon and box elements -->
+                <div class="gift-ribbon-vertical"></div>
+                <div class="gift-ribbon-horizontal"></div>
+                <div class="gift-lid" id="gift-lid-element">
+                  <div class="gift-lid-ribbon"></div>
+                </div>
+                <div class="gift-body"></div>
+              </div>
+              <span id="gift-unwind-hint" class="gift-tap-hint font-mono uppercase tracking-widest"></span>
+            </div>
+
+            <!-- Revealed Content Card -->
+            <div class="gift-reveal-card glassmorphic-dark hidden-card" id="gift-reveal-card">
+              <img id="gift-image" src="" alt="Gift" class="gift-reveal-image" />
+              <h3 id="gift-title" class="gift-reveal-title"></h3>
+              <p id="gift-description" class="gift-reveal-description"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. PROPOSAL ENDING -->
+      <section id="proposal-section" class="scroll-reveal section-padding">
+        <div class="container max-w-lg">
+          <div class="proposal-card glassmorphic text-center">
+            <div class="proposal-heart-icon-wrap">
+              <i data-lucide="heart" class="proposal-heart beating-fast"></i>
+            </div>
+            <h2 id="proposal-question" class="proposal-text-heading"></h2>
+            
+            <div class="proposal-actions">
+              <button id="proposal-yes-btn" class="proposal-btn btn-yes font-mono uppercase tracking-widest"></button>
+              <button id="proposal-no-btn" class="proposal-btn btn-no font-mono uppercase tracking-widest"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16. FINAL THANK-YOU SCREEN -->
+      <section id="thank-you-section" class="section-padding select-none">
+        <div class="container max-w-lg">
+          <div class="thank-you-card glassmorphic text-center">
+            <div class="celebration-seal">
+              <i data-lucide="sparkles" class="icon-gold spinning-slow"></i>
+            </div>
+            <h1 id="thank-you-title" class="thank-you-display-title"></h1>
+            <p id="thank-you-subtitle" class="thank-you-lead"></p>
+            
+            <hr class="luxury-divider" />
+            
+            <p id="thank-you-quote" class="thank-you-quote-text"></p>
+            <p id="thank-you-footer" class="thank-you-footer-text font-mono uppercase tracking-widest"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLOATING MINI MUSIC PLAYER (Slides up when scrolling past main player) -->
+      <div id="floating-mini-player" class="mini-player-card glassmorphic-dark">
+        <div class="mini-player-left">
+          <img id="mini-player-cover" src="" alt="Album Art" class="mini-player-art spinning-slow" />
+          <div class="mini-player-details">
+            <h4 id="mini-player-title" class="mini-track-title"></h4>
+            <p id="mini-player-artist" class="mini-track-artist"></p>
+          </div>
+        </div>
+        <div class="mini-player-right">
+          <button id="mini-play-pause-btn" class="mini-player-action-btn" title="Play/Pause">
+            <i data-lucide="play" id="mini-play-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- FULLSCREEN LIGHTBOX OVERLAY -->
+      <div id="lightbox-overlay" class="lightbox-container">
+        <div class="lightbox-close-btn" id="lightbox-close">
+          <i data-lucide="x"></i>
+        </div>
+        <button class="lightbox-nav-btn prev-btn" id="lightbox-prev" aria-label="Previous image">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <div class="lightbox-content">
+          <img id="lightbox-img" src="" alt="Enlarged gallery photo" />
+          <p id="lightbox-caption" class="lightbox-caption font-serif italic"></p>
+        </div>
+        <button class="lightbox-nav-btn next-btn" id="lightbox-next" aria-label="Next image">
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Script Entrypoint -->
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

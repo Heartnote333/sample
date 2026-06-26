@@ -1,0 +1,6 @@
+{
+  "name": "HeartNote Premium",
+  "description": "A luxury personalized romantic experience engine featuring cinematic loaders, interactive envelope, typewriter letter, music player, responsive photo/video galleries, love counter, reasons, dynamic gift box, and celebratory fireworks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

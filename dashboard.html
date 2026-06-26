@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeartNote Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="studio-app">
+      <!-- Top Navigation -->
+      <header class="studio-header">
+        <div class="header-left">
+          <a href="dashboard.html" class="brand-mark">
+            <span class="brand-icon">♥</span>
+            <span class="brand-text">HeartNote Studio</span>
+          </a>
+        </div>
+        <div class="header-center">
+          <div class="project-pill" id="project-pill">
+            <span class="project-label">Project</span>
+            <span class="project-name" id="project-name">Untitled Apology</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button type="button" class="btn btn-ghost" id="btn-reset" title="Reset to defaults">
+            <i data-lucide="rotate-ccw"></i>
+            Reset
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-export">
+            <i data-lucide="download"></i>
+            Export
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-preview-generated">
+            <i data-lucide="monitor"></i>
+            Preview Site
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-preview">
+            <i data-lucide="play"></i>
+            Quick Preview
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-generate">
+            <i data-lucide="package"></i>
+            Generate Website
+          </button>
+        </div>
+      </header>
+
+      <div class="studio-body">
+        <!-- Sidebar -->
+        <aside class="studio-sidebar">
+          <nav class="sidebar-nav" id="sidebar-nav">
+            <button type="button" class="nav-item active" data-section="overview">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Overview</span>
+            </button>
+            <button type="button" class="nav-item" data-section="theme">
+              <i data-lucide="palette"></i>
+              <span>Theme</span>
+            </button>
+            <button type="button" class="nav-item" data-section="intro">
+              <i data-lucide="film"></i>
+              <span>Intro & Hero</span>
+            </button>
+            <button type="button" class="nav-item" data-section="music">
+              <i data-lucide="music"></i>
+              <span>Music</span>
+            </button>
+            <button type="button" class="nav-item" data-section="letter">
+              <i data-lucide="mail"></i>
+              <span>Apology Letter</span>
+            </button>
+            <button type="button" class="nav-item" data-section="memories">
+              <i data-lucide="clock"></i>
+              <span>Memories</span>
+            </button>
+            <button type="button" class="nav-item" data-section="assets">
+              <i data-lucide="upload"></i>
+              <span>Media Upload</span>
+            </button>
+            <button type="button" class="nav-item" data-section="gallery">
+              <i data-lucide="images"></i>
+              <span>Gallery & Video</span>
+            </button>
+            <button type="button" class="nav-item" data-section="projects">
+              <i data-lucide="folder-open"></i>
+              <span>Customer History</span>
+            </button>
+            <button type="button" class="nav-item" data-section="reasons">
+              <i data-lucide="heart"></i>
+              <span>Reasons & Gift</span>
+            </button>
+            <button type="button" class="nav-item" data-section="ending">
+              <i data-lucide="sparkles"></i>
+              <span>Ending</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-footer">
+            <div class="save-indicator" id="save-indicator">
+              <span class="save-dot"></span>
+              <span class="save-text">All changes saved</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="studio-main">
+          <!-- Overview -->
+          <section class="panel active" id="panel-overview">
+            <div class="panel-hero">
+              <h1>Create a personalized apology website.</h1>
+              <p>
+                Craft a cinematic, heartfelt experience — then preview it instantly or export
+                your configuration.
+              </p>
+            </div>
+
+            <div class="card-grid">
+              <div class="card card-feature">
+                <div class="card-icon rose"><i data-lucide="wand-2"></i></div>
+                <h3>Guided customization</h3>
+                <p>Fill in names, messages, and media. Every section maps to the live template.</p>
+              </div>
+              <div class="card card-feature">
+                <div class="card-icon blue"><i data-lucide="eye"></i></div>
+                <h3>Instant preview</h3>
+                <p>See your apology site exactly as your recipient will — with one click.</p>
+              </div>
+              <div class="card card-feature">
+                <div class="card-icon gold"><i data-lucide="share-2"></i></div>
+                <h3>Export & share</h3>
+                <p>Download your config file or copy a shareable link for GitHub Pages.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>People</h2>
+                <p>Who is this apology for?</p>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="sender">Your name</label>
+                  <input type="text" id="sender" placeholder="Aarav" />
+                </div>
+                <div class="field">
+                  <label for="receiver">Their name</label>
+                  <input type="text" id="receiver" placeholder="Ananya" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="relationType">Relationship</label>
+                  <select id="relationType">
+                    <option value="Soulmate">Soulmate</option>
+                    <option value="Partner">Partner</option>
+                    <option value="Fiancée">Fiancée</option>
+                    <option value="Wife">Wife</option>
+                    <option value="Husband">Husband</option>
+                    <option value="Best Friend">Best Friend</option>
+                    <option value="Family">Family</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="project-title">Project title</label>
+                  <input type="text" id="project-title" placeholder="Apology for Ananya" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Theme -->
+          <section class="panel" id="panel-theme">
+            <div class="panel-header">
+              <h1>Theme</h1>
+              <p>Choose a color palette that matches the tone of your apology.</p>
+            </div>
+
+            <div class="preset-grid" id="theme-presets">
+              <button type="button" class="preset-card active" data-preset="rose-gold">
+                <span class="preset-swatch" style="--c1:#E2A4A4;--c2:#1C1917;--c3:#D4AF37"></span>
+                <span class="preset-name">Rose Gold</span>
+              </button>
+              <button type="button" class="preset-card" data-preset="champagne">
+                <span class="preset-swatch" style="--c1:#C9A87C;--c2:#2A2520;--c3:#E8D5B5"></span>
+                <span class="preset-name">Champagne</span>
+              </button>
+              <button type="button" class="preset-card" data-preset="midnight-crimson">
+                <span class="preset-swatch" style="--c1:#C41E3A;--c2:#0D0D0D;--c3:#8B0000"></span>
+                <span class="preset-name">Midnight Crimson</span>
+              </button>
+              <button type="button" class="preset-card" data-preset="emerald-velvet">
+                <span class="preset-swatch" style="--c1:#2D6A4F;--c2:#1B1B1B;--c3:#95D5B2"></span>
+                <span class="preset-name">Emerald Velvet</span>
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Custom colors</h2>
+              </div>
+              <div class="color-grid">
+                <div class="color-field">
+                  <label for="color-accent">Accent</label>
+                  <input type="color" id="color-accent" />
+                </div>
+                <div class="color-field">
+                  <label for="color-primary">Background</label>
+                  <input type="color" id="color-primary" />
+                </div>
+                <div class="color-field">
+                  <label for="color-secondary">Text light</label>
+                  <input type="color" id="color-secondary" />
+                </div>
+                <div class="color-field">
+                  <label for="color-gold">Gold accent</label>
+                  <input type="color" id="color-gold" />
+                </div>
+              </div>
+              <div class="theme-preview" id="theme-preview">
+                <div class="preview-chip accent">Accent</div>
+                <div class="preview-chip gold">Gold</div>
+                <div class="preview-chip light">Light text</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Atmosphere</h2>
+              </div>
+              <div class="toggle-row">
+                <label class="toggle-label">
+                  <input type="checkbox" id="enableFlowerPetals" checked />
+                  <span class="toggle-switch"></span>
+                  <span>Falling flower petals</span>
+                </label>
+                <label class="toggle-label">
+                  <input type="checkbox" id="enableParallax" checked />
+                  <span class="toggle-switch"></span>
+                  <span>Hero parallax scroll</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Intro & Hero -->
+          <section class="panel" id="panel-intro">
+            <div class="panel-header">
+              <h1>Intro & Hero</h1>
+              <p>The cinematic opening and first impression.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Loader screen</h2></div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="loader-title">Title</label>
+                  <input type="text" id="loader-title" />
+                </div>
+                <div class="field">
+                  <label for="loader-subtitle">Subtitle</label>
+                  <input type="text" id="loader-subtitle" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Movie intro</h2></div>
+              <div class="field">
+                <label for="intro-title">Title</label>
+                <input type="text" id="intro-title" />
+              </div>
+              <div class="field">
+                <label for="intro-subtitle">Subtitle</label>
+                <input type="text" id="intro-subtitle" />
+              </div>
+              <div class="field">
+                <label for="intro-warning">Sound notice</label>
+                <input type="text" id="intro-warning" />
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="intro-btn-text">Enter button</label>
+                  <input type="text" id="intro-btn-text" />
+                </div>
+                <div class="field">
+                  <label for="intro-bg-video">Background video URL</label>
+                  <input type="url" id="intro-bg-video" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Hero section</h2></div>
+              <div class="field">
+                <label for="hero-title">Headline</label>
+                <input type="text" id="hero-title" />
+              </div>
+              <div class="field">
+                <label for="hero-subtitle">Subheadline</label>
+                <input type="text" id="hero-subtitle" />
+              </div>
+              <div class="field">
+                <label for="hero-bg-image">Background image URL</label>
+                <input type="url" id="hero-bg-image" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Music -->
+          <section class="panel" id="panel-music">
+            <div class="panel-header">
+              <h1>Music</h1>
+              <p>Set the soundtrack for your apology experience.</p>
+            </div>
+
+            <div class="card">
+              <div class="form-row">
+                <div class="field">
+                  <label for="music-title">Track title</label>
+                  <input type="text" id="music-title" />
+                </div>
+                <div class="field">
+                  <label for="music-artist">Artist</label>
+                  <input type="text" id="music-artist" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="music-album">Album</label>
+                  <input type="text" id="music-album" />
+                </div>
+                <div class="field">
+                  <label for="music-cover">Cover image URL</label>
+                  <input type="url" id="music-cover" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="music-audio">Audio file URL</label>
+                <input type="url" id="music-audio" />
+              </div>
+              <div class="field">
+                <label for="music-lyrics">Synced lyrics (one per line, format: seconds|text)</label>
+                <textarea id="music-lyrics" rows="6" placeholder="0|♫ Music is the language of the soul..."></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- Letter -->
+          <section class="panel" id="panel-letter">
+            <div class="panel-header">
+              <h1>Apology Letter</h1>
+              <p>The heartfelt message inside the wax-sealed envelope.</p>
+            </div>
+
+            <div class="card">
+              <div class="form-row">
+                <div class="field">
+                  <label for="env-outside-title">Envelope title</label>
+                  <input type="text" id="env-outside-title" />
+                </div>
+                <div class="field">
+                  <label for="env-outside-subtitle">Envelope subtitle</label>
+                  <input type="text" id="env-outside-subtitle" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="seal-initials">Wax seal initials</label>
+                  <input type="text" id="seal-initials" maxlength="4" />
+                </div>
+                <div class="color-field">
+                  <label for="wax-seal-color">Wax seal color</label>
+                  <input type="color" id="wax-seal-color" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="letter-date">Letter date</label>
+                <input type="text" id="letter-date" />
+              </div>
+              <div class="field">
+                <label for="letter-greeting">Greeting</label>
+                <input type="text" id="letter-greeting" />
+              </div>
+              <div class="field">
+                <label for="letter-paragraphs">Letter body (one paragraph per line)</label>
+                <textarea id="letter-paragraphs" rows="8"></textarea>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="letter-closing">Closing</label>
+                  <input type="text" id="letter-closing" />
+                </div>
+                <div class="field">
+                  <label for="letter-signature">Signature</label>
+                  <input type="text" id="letter-signature" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Memories -->
+          <section class="panel" id="panel-memories">
+            <div class="panel-header">
+              <h1>Memories</h1>
+              <p>Relationship counter and timeline milestones.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Time counter</h2></div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="counter-start-date">Start date</label>
+                  <input type="datetime-local" id="counter-start-date" />
+                </div>
+                <div class="field">
+                  <label for="counter-title">Title</label>
+                  <input type="text" id="counter-title" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="counter-subtitle">Subtitle</label>
+                <input type="text" id="counter-subtitle" />
+              </div>
+              <div class="field">
+                <label for="counter-milestone">Milestone message</label>
+                <input type="text" id="counter-milestone" />
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Timeline</h2>
+                <button type="button" class="btn btn-small btn-secondary" id="btn-add-milestone">
+                  <i data-lucide="plus"></i> Add milestone
+                </button>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="timeline-title">Section title</label>
+                  <input type="text" id="timeline-title" />
+                </div>
+                <div class="field">
+                  <label for="timeline-subtitle">Section subtitle</label>
+                  <input type="text" id="timeline-subtitle" />
+                </div>
+              </div>
+              <div id="milestones-list" class="dynamic-list"></div>
+            </div>
+          </section>
+
+          <!-- Media Upload -->
+          <section class="panel" id="panel-assets">
+            <div class="panel-header">
+              <h1>Media Upload</h1>
+              <p>Upload photos and music for the generated website bundle.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Photo upload</h2>
+                <span class="upload-count" id="photo-count-label">0 / 20 photos</span>
+              </div>
+              <p class="field-hint">Images are renamed photo1.jpg, photo2.jpg … and packaged into assets/images/</p>
+              <div class="upload-zone">
+                <input type="file" id="photo-upload-input" accept="image/*" multiple hidden />
+                <button type="button" class="btn btn-secondary" id="btn-photo-upload">
+                  <i data-lucide="image-plus"></i>
+                  Choose Photos
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-clear-photos">Clear all</button>
+              </div>
+              <div class="upload-preview-grid" id="photo-preview-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Music upload</h2></div>
+              <p class="field-hint">One MP3 file, saved as assets/music/song.mp3 in the generated site.</p>
+              <div class="upload-zone">
+                <input type="file" id="music-upload-input" accept="audio/mpeg,audio/mp3,.mp3" hidden />
+                <button type="button" class="btn btn-secondary" id="btn-music-upload">
+                  <i data-lucide="file-audio"></i>
+                  Choose MP3
+                </button>
+                <button type="button" class="btn btn-ghost" id="btn-remove-music">Remove</button>
+              </div>
+              <p class="upload-status" id="music-upload-preview">No music uploaded yet</p>
+            </div>
+          </section>
+
+          <!-- Customer History -->
+          <section class="panel" id="panel-projects">
+            <div class="panel-header">
+              <h1>Customer History</h1>
+              <p>Reopen, duplicate, export, or delete previous website projects.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Saved projects</h2>
+                <button type="button" class="btn btn-small btn-secondary" id="btn-import-project">
+                  <i data-lucide="upload"></i> Import Project
+                </button>
+              </div>
+              <input type="file" id="import-project-input" accept="application/json,.json" hidden />
+              <div id="projects-list" class="projects-list"></div>
+            </div>
+          </section>
+
+          <!-- Gallery & Video -->
+          <section class="panel" id="panel-gallery">
+            <div class="panel-header">
+              <h1>Gallery & Video</h1>
+              <p>Photos and cinematic video memories.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Photo gallery</h2>
+                <button type="button" class="btn btn-small btn-secondary" id="btn-add-photo">
+                  <i data-lucide="plus"></i> Add photo
+                </button>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="gallery-title">Section title</label>
+                  <input type="text" id="gallery-title" />
+                </div>
+                <div class="field">
+                  <label for="gallery-subtitle">Section subtitle</label>
+                  <input type="text" id="gallery-subtitle" />
+                </div>
+              </div>
+              <div id="photos-list" class="dynamic-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Video memory</h2></div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="video-title">Section title</label>
+                  <input type="text" id="video-title" />
+                </div>
+                <div class="field">
+                  <label for="video-subtitle">Section subtitle</label>
+                  <input type="text" id="video-subtitle" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="video-url">Video URL</label>
+                <input type="url" id="video-url" />
+              </div>
+              <div class="field">
+                <label for="video-quote">Quote</label>
+                <textarea id="video-quote" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="video-author">Quote author</label>
+                <input type="text" id="video-author" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Reasons & Gift -->
+          <section class="panel" id="panel-reasons">
+            <div class="panel-header">
+              <h1>Reasons & Gift</h1>
+              <p>Why you care — and a surprise gift reveal.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Love reasons</h2>
+                <button type="button" class="btn btn-small btn-secondary" id="btn-add-reason">
+                  <i data-lucide="plus"></i> Add reason
+                </button>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="reasons-title">Section title</label>
+                  <input type="text" id="reasons-title" />
+                </div>
+                <div class="field">
+                  <label for="reasons-subtitle">Section subtitle</label>
+                  <input type="text" id="reasons-subtitle" />
+                </div>
+              </div>
+              <div id="reasons-list" class="dynamic-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Surprise gift box</h2></div>
+              <div class="field">
+                <label for="gift-outside-text">Outside text</label>
+                <input type="text" id="gift-outside-text" />
+              </div>
+              <div class="field">
+                <label for="gift-click-text">Click hint</label>
+                <input type="text" id="gift-click-text" />
+              </div>
+              <div class="field">
+                <label for="gift-image">Gift image URL</label>
+                <input type="url" id="gift-image" />
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="gift-title">Gift title</label>
+                  <input type="text" id="gift-title" />
+                </div>
+                <div class="field">
+                  <label for="gift-description">Gift description</label>
+                  <input type="text" id="gift-description" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ending -->
+          <section class="panel" id="panel-ending">
+            <div class="panel-header">
+              <h1>Ending</h1>
+              <p>The proposal question and final thank-you screen.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Proposal</h2></div>
+              <div class="field">
+                <label for="proposal-question">Question</label>
+                <input type="text" id="proposal-question" />
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="proposal-yes">Yes button text</label>
+                  <input type="text" id="proposal-yes" />
+                </div>
+                <div class="field">
+                  <label for="proposal-no">No button text</label>
+                  <input type="text" id="proposal-no" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="proposal-no-responses">No button responses (one per line)</label>
+                <textarea id="proposal-no-responses" rows="4"></textarea>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h2>Thank you screen</h2></div>
+              <div class="field">
+                <label for="thank-you-title">Title</label>
+                <input type="text" id="thank-you-title" />
+              </div>
+              <div class="field">
+                <label for="thank-you-subtitle">Subtitle</label>
+                <input type="text" id="thank-you-subtitle" />
+              </div>
+              <div class="field">
+                <label for="thank-you-quote">Quote</label>
+                <textarea id="thank-you-quote" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="thank-you-footer">Footer text</label>
+                <input type="text" id="thank-you-footer" />
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="export-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Export your HeartNote</h2>
+          <button type="button" class="modal-close" id="modal-close">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-desc">Choose how you'd like to deploy your personalized apology site.</p>
+          <div class="export-options">
+            <button type="button" class="export-option" id="export-config">
+              <i data-lucide="file-code"></i>
+              <div>
+                <strong>Download config.js</strong>
+                <span>Replace the file in your project folder</span>
+              </div>
+            </button>
+            <button type="button" class="export-option" id="export-json">
+              <i data-lucide="file-json"></i>
+              <div>
+                <strong>Download JSON backup</strong>
+                <span>Save and restore your work anytime</span>
+              </div>
+            </button>
+            <button type="button" class="export-option" id="export-project-bundle">
+              <i data-lucide="archive"></i>
+              <div>
+                <strong>Export full project</strong>
+                <span>JSON with config, photos, and music</span>
+              </div>
+            </button>
+            <button type="button" class="export-option" id="export-link">
+              <i data-lucide="link"></i>
+              <div>
+                <strong>Copy preview link</strong>
+                <span>Share a link that loads your saved config</span>
+              </div>
+            </button>
+          </div>
+          <div class="link-result hidden" id="link-result">
+            <input type="text" id="share-link" readonly />
+            <button type="button" class="btn btn-small btn-primary" id="copy-link">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>
